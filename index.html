@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Form Mahasiswa</title>
+</head>
+<body>
+    <p id="tanggal"></p>
+    <h3 class="center">Form Input Data Mahasiswa</h3>
+
+    <table>
+        <tr>
+            <td>NIM</td>
+            <td><input type="text" id="nim" placeholder="Masukan NIM" onkeydown="pindahEnter(event, 'nama')"></td>
+        </tr>
+        <tr>
+            <td>Nama</td>
+            <td><input type="text" id="nama" placeholder="Masukan Nama" onkeydown="pindahEnter(event, 'kelas')"></td>
+        </tr>
+        <tr>
+            <td>Kelas</td>
+            <td><input type="text" id="kelas" placeholder="Masukan Kelas" onkeydown="pindahEnter(event, 'peminatan')"></td>
+        </tr>
+        <tr>
+            <td>Gender</td>
+            <td>
+                <input type="radio" name="gender" value="Laki-laki"> Laki-laki
+                <input type="radio" name="gender" value="Perempuan"> Perempuan
+            </td>
+        </tr>
+
+        <tr>
+            <td>Peminatan:</td>
+            <td>
+                <select id="peminatan">
+                    <option value="">-- Pilih Peminatan--</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Software">Software</option>
+                    <option value="Jaringan">Jaringan</option>
+                </select>   
+            </td>
+        </tr>
+        
+        <tr>
+            <td colspan="2" class="center">
+                <button onclick="tambahData()">Kirim</button>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Tabel Data Mahasiswa -->
+     <table id="tabelData">
+        <tr>
+            <th>NIM</th>
+            <th>Nama</th>
+            <th>Kelas</th>
+            <th>Gender</th>
+            <th>Peminatan</th>
+        </tr>
+     </table>
+
+     <script>
+
+        // fungsi pindah fokus saat tekan enter
+        function pindahEnter(event, idBerikutnya) {
+            if (event.key === "Enter") {
+                event.preventDefault(); 
+                document.getElementById(idBerikutnya).focus();
+            }
+        }
+
+        // tanggal otomatis & jam berjalan (format persis dosen)
+        function updateTanggal() {
+            document.getElementById("tanggal").innerHTML = "Tanggal Hari ini : " + new Date().toString();
+        }
+        updateTanggal(); // tampil langsung saat web dibuka
+        setInterval(updateTanggal, 1000); // update tiap 1 detik
+
+        // fungsi tambah data
+        function tambahData() {
+            let nim = document.getElementById("nim").value;
+            let nama = document.getElementById("nama").value;
+            let kelas = document.getElementById("kelas").value;
+            let peminatan = document.getElementById("peminatan").value;
+
+            let gender = "";
+            let radios = document.getElementsByName("gender");
+            for (let i = 0; i < radios.length; i++) {
+                if (radios[i].checked) {
+                    gender = radios[i].value;
+                }
+            }
+
+            // validasi input
+            if (nim === "" || nama === "" || kelas === "" || gender === "" || peminatan === "") {
+                alert("Semua data harus diisi!");
+                return;
+            }
+
+            // menambahkan data ke tabel
+            let tabel = document.getElementById("tabelData");
+            let row = tabel.insertRow();
+
+            row.insertCell(0).innerHTML = nim;
+            row.insertCell(1).innerHTML = nama; 
+            row.insertCell(2).innerHTML = kelas;
+            row.insertCell(3).innerHTML = gender;
+            row.insertCell(4).innerHTML = peminatan;    
+
+            // reset form
+            document.getElementById("nim").value = "";
+            document.getElementById("nama").value = "";     
+            document.getElementById("kelas").value = "";
+            document.getElementById("peminatan").value = "";
+
+            for (let i = 0; i < radios.length; i++) {
+                radios[i].checked = false;
+            }
+
+            document.getElementById("nim").focus();
+        }
+
+     </script>
+
+</body>
+</html>
